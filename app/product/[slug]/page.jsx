@@ -108,10 +108,11 @@ export default function SubscriptionDetailPage({ params }) {
   const activeRegular = activePlan?.regularPrice ?? product.regularPrice ?? 0;
   const saveAmount = activeRegular > activePrice ? activeRegular - activePrice : 0;
 
-  const productImage =
-    product.featuredImage ||
-    product.images?.[0] ||
-    'https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?w=800&q=80';
+  const theme = product.brandTheme || {
+    bg: 'from-[#0f172a] via-[#1e293b] to-[#334155]',
+    monogram: (product.name || 'S').slice(0, 2).toUpperCase(),
+    tagline: product.category?.name || 'SUBSCRIPTION',
+  };
 
   const handleAction = async (goToCheckout) => {
     if (!deliveryAccount.trim()) {
@@ -155,10 +156,18 @@ export default function SubscriptionDetailPage({ params }) {
           {/* Left: Product Visual & Info */}
           <div className="lg:col-span-5">
             <div className="bg-white rounded-3xl border border-slate-200/90 overflow-hidden">
-              <div className="relative aspect-[16/10] bg-slate-100">
-                <img src={productImage} alt={product.name} className="w-full h-full object-cover" />
+              <div className={`relative aspect-[16/10] bg-gradient-to-br ${theme.bg} flex flex-col items-center justify-center p-6 overflow-hidden`}>
+                <div className="absolute -right-8 -bottom-8 w-36 h-36 rounded-full bg-white/10 blur-2xl pointer-events-none" />
+                <div className="relative z-10 flex flex-col items-center text-center">
+                  <div className="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 shadow-xl flex items-center justify-center text-white font-extrabold text-2xl tracking-tight mb-2.5">
+                    {theme.monogram}
+                  </div>
+                  <span className="text-xs font-bold tracking-[0.2em] uppercase text-white/90">
+                    {theme.tagline}
+                  </span>
+                </div>
                 {saveAmount > 0 && (
-                  <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#0F172A]/90 text-white text-[11px] font-semibold">
+                  <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-white text-[11px] font-semibold">
                     Save ৳{saveAmount.toLocaleString()}
                   </span>
                 )}

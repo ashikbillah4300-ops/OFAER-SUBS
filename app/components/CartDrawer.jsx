@@ -62,19 +62,23 @@ export default function CartDrawer({ isOpen, onClose, cart, loading, updateQuant
                 const key = item.itemKey || item.product?._id || item.productId || index;
                 const unitPrice =
                   item.selectedPlan?.price ?? item.product?.sellingPrice ?? item.product?.price ?? 0;
-                const img =
-                  item.product?.featuredImage ||
-                  item.product?.images?.[0] ||
-                  'https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?w=300&q=80';
+                const theme = item.product?.brandTheme;
+                const img = item.product?.featuredImage || item.product?.images?.[0];
 
                 return (
                   <div
                     key={key}
                     className="flex gap-3 p-3.5 rounded-2xl bg-white border border-slate-200/90"
                   >
-                    <div className="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0 bg-slate-100">
-                      <img src={img} alt={item.product?.name || 'Plan'} className="w-full h-full object-cover" />
-                    </div>
+                    {theme ? (
+                      <div className={`w-16 h-16 rounded-xl flex-shrink-0 bg-gradient-to-br ${theme.bg} flex items-center justify-center text-white font-extrabold text-sm`}>
+                        {theme.monogram}
+                      </div>
+                    ) : (
+                      <div className="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0 bg-slate-100">
+                        <img src={img || 'https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?w=300&q=80'} alt={item.product?.name || 'Plan'} className="w-full h-full object-cover" />
+                      </div>
+                    )}
 
                     <div className="flex-1 min-w-0">
                       <p className="text-xs font-bold text-[#0F172A] truncate">

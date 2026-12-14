@@ -47,10 +47,9 @@ export default function Navbar() {
     { href: "/shop", label: "Catalog" },
     { href: "/category/streaming-ott", label: "Streaming" },
     { href: "/category/ai-tools", label: "AI Tools" },
-    { href: "/category/design-editing", label: "Design" },
-    { href: "/category/music-audio", label: "Music" },
-    { href: "/category/vpn-security", label: "Security" },
-    { href: "/category/gaming-topup", label: "Gaming" },
+    { href: "/category/design-editing", label: "Apps & Design" },
+    { href: "/category/vpn-security", label: "VPN & Security" },
+    { href: "/category/social-boost", label: "Social Boost" },
   ];
 
   return (

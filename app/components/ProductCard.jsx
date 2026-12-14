@@ -14,14 +14,16 @@ export default function ProductCard({ product }) {
   const sellingPrice = product.sellingPrice || product.price || 0;
   const regularPrice = product.regularPrice || product.oldPrice || 0;
   const saveAmount = regularPrice > sellingPrice ? regularPrice - sellingPrice : 0;
-  const productImage =
-    product.featuredImage ||
-    product.images?.[0] ||
-    'https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?w=600&q=80';
 
   const stockQty = typeof product.stockQuantity === 'number' ? product.stockQuantity : 10;
   const inStock = stockQty > 0 && product.stockStatus !== 'out_of_stock';
   const defaultPlan = product.packages?.[0];
+
+  const theme = product.brandTheme || {
+    bg: 'from-[#0f172a] via-[#1e293b] to-[#334155]',
+    monogram: (product.name || 'S').slice(0, 2).toUpperCase(),
+    tagline: product.category?.name || 'SUBSCRIPTION',
+  };
 
   const handleAddToCart = async (e) => {
     e.preventDefault();
@@ -49,31 +51,39 @@ export default function ProductCard({ product }) {
     <div className="group flex flex-col bg-white rounded-2xl border border-slate-200/90 overflow-hidden hover:border-slate-400 hover:shadow-lg transition-all duration-200">
       <Link
         href={`/product/${product.slug}`}
-        className="relative aspect-[16/10] bg-slate-100 block overflow-hidden"
+        className={`relative aspect-[16/10] bg-gradient-to-br ${theme.bg} block overflow-hidden p-4 flex flex-col items-center justify-center`}
       >
+        {/* Subtle decorative radial glow */}
+        <div className="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-white/10 blur-xl pointer-events-none" />
+        <div className="absolute -left-6 -top-6 w-24 h-24 rounded-full bg-white/10 blur-xl pointer-events-none" />
+
         {saveAmount > 0 && (
-          <span className="absolute top-3 left-3 z-10 px-2.5 py-0.5 rounded-full bg-[#0F172A]/90 backdrop-blur-sm text-white text-[10px] font-semibold">
+          <span className="absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-white text-[10px] font-semibold">
             Save ৳{saveAmount.toLocaleString()}
           </span>
         )}
 
         <button
           onClick={handleWishlist}
-          className="absolute top-3 right-3 z-10 w-7 h-7 rounded-full bg-white/90 border border-slate-200 flex items-center justify-center hover:border-slate-400 transition-colors"
+          className="absolute top-2.5 right-2.5 z-10 w-7 h-7 rounded-full bg-white/15 backdrop-blur-md border border-white/20 flex items-center justify-center hover:bg-white/25 transition-colors"
           aria-label="Wishlist"
         >
           <Heart
             className="w-3.5 h-3.5"
-            fill={wishlisted ? '#0F172A' : 'none'}
-            style={{ color: wishlisted ? '#0F172A' : '#64748B' }}
+            fill={wishlisted ? '#FFFFFF' : 'none'}
+            style={{ color: '#FFFFFF' }}
           />
         </button>
 
-        <img
-          src={productImage}
-          alt={product.name || product.nameBn}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-        />
+        {/* Crisp Brand Monogram & Tagline */}
+        <div className="relative z-10 flex flex-col items-center text-center group-hover:scale-105 transition-transform duration-300">
+          <div className="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 shadow-lg flex items-center justify-center text-white font-extrabold text-lg tracking-tight mb-2">
+            {theme.monogram}
+          </div>
+          <span className="text-[10px] font-bold tracking-[0.16em] uppercase text-white/85">
+            {theme.tagline}
+          </span>
+        </div>
       </Link>
 
       <div className="flex flex-col flex-grow p-4">
@@ -82,8 +92,9 @@ export default function ProductCard({ product }) {
             {product.category?.name || 'Subscription'}
           </span>
           <span
-            className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${inStock ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-600'
-              }`}
+            className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+              inStock ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-600'
+            }`}
           >
             {inStock ? product.deliveryTime || 'Instant' : 'Out of Stock'}
           </span>
@@ -134,10 +145,11 @@ export default function ProductCard({ product }) {
               onClick={handleAddToCart}
               disabled={!inStock || isAdding}
               title="Add to Cart"
-              className={`p-2 rounded-full border transition-all ${added
+              className={`p-2 rounded-full border transition-all ${
+                added
                   ? 'bg-emerald-600 border-emerald-600 text-white'
                   : 'bg-white hover:bg-slate-100 border-slate-200 text-slate-700'
-                }`}
+              }`}
             >
               {added ? <Check className="w-3.5 h-3.5" /> : <ShoppingBag className="w-3.5 h-3.5" />}
             </button>
