@@ -72,11 +72,11 @@ export default function Navbar() {
             {/* Brand Logo */}
             <Link href="/" className="flex items-center gap-2.5 flex-shrink-0 group">
               <div className="w-9 h-9 rounded-xl bg-[#0F172A] text-white flex items-center justify-center font-bold text-sm tracking-tight group-hover:bg-slate-800 transition-colors">
-                SH
+                OS
               </div>
               <div className="leading-tight">
                 <span className="block text-[15px] font-bold tracking-tight text-[#0F172A]">
-                  SubHub BD
+                  OFAER-SUBS
                 </span>
                 <span className="block text-[10px] text-slate-500 font-medium tracking-wider uppercase">
                   Digital Subscriptions
@@ -175,10 +175,10 @@ export default function Navbar() {
 
           <Link href="/" className="flex items-center gap-2">
             <div className="w-7 h-7 rounded-lg bg-[#0F172A] text-white flex items-center justify-center font-bold text-xs">
-              SH
+              OS
             </div>
             <span className="text-sm font-bold tracking-tight text-[#0F172A]">
-              SubHub BD
+              OFAER-SUBS
             </span>
           </Link>
 

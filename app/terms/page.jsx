@@ -1,6 +1,6 @@
 export const metadata = {
-  title: 'শর্তাবলী ও নিয়মাবলী — Singair Mobile Zone',
-  description: 'Singair Mobile Zone ইসলামিক ই-কমার্স প্ল্যাটফর্মের ব্যবহারের নিয়মাবলী ও শর্তসমূহ।',
+  title: 'শর্তাবলী ও নিয়মাবলী — OFAER-SUBS',
+  description: 'OFAER-SUBS ইসলামিক ই-কমার্স প্ল্যাটফর্মের ব্যবহারের নিয়মাবলী ও শর্তসমূহ।',
 };
 
 export default function TermsOfService() {
@@ -9,7 +9,7 @@ export default function TermsOfService() {
       <div className="max-w-4xl mx-auto rounded-3xl p-6 md:p-12 bg-white border border-[#E7DED5] shadow-sm">
         <p className="text-xs font-bold uppercase tracking-widest mb-1 text-[#B89558]">Terms & Conditions</p>
         <h1 className="text-2xl md:text-4xl font-black mb-2 text-[#2B1B16]" style={{ fontFamily: "'Playfair Display', serif" }}>
-          ব্যবহারের শর্তাবলী — Singair Mobile Zone (সিঙ্গাইর মোবাইল জোন)
+          ব্যবহারের শর্তাবলী — OFAER-SUBS (OFAER-SUBS)
         </h1>
         <p className="text-xs text-[#80736B] mb-8">
           সর্বশেষ সংস্করণ: {new Date().toLocaleDateString('bn-BD')}
@@ -19,7 +19,7 @@ export default function TermsOfService() {
           <section className="p-5 rounded-2xl bg-[#FAF6F0] border border-[#E7DED5]">
             <h2 className="text-base font-bold mb-2 text-[#2B1B16]">১. ভূমিকা ও পরিধি</h2>
             <p className="text-[#5D4037]">
-              Singair Mobile Zone একটি বিশেষায়িত ইসলামিক লাইফস্টাইল ও মুসলিম ফ্যাশন ই-কমার্স ওয়েবসাইট। এই প্ল্যাটফর্ম ব্যবহার করে যেকোনো পণ্য অর্ডার করার মাধ্যমে আপনি আমাদের শর্তাবলীর সাথে সম্মতি জ্ঞাপন করছেন।
+              OFAER-SUBS একটি বিশেষায়িত ইসলামিক লাইফস্টাইল ও মুসলিম ফ্যাশন ই-কমার্স ওয়েবসাইট। এই প্ল্যাটফর্ম ব্যবহার করে যেকোনো পণ্য অর্ডার করার মাধ্যমে আপনি আমাদের শর্তাবলীর সাথে সম্মতি জ্ঞাপন করছেন।
             </p>
           </section>
 
@@ -47,7 +47,7 @@ export default function TermsOfService() {
           <section className="p-5 rounded-2xl bg-[#FAF6F0] border border-[#E7DED5]">
             <h2 className="text-base font-bold mb-2 text-[#2B1B16]">৫. কাস্টমার সাপোর্ট</h2>
             <p className="text-[#5D4037]">
-              যেকোনো জিজ্ঞাসা বা সহায়তার জন্য আমাদের অফিসিয়াল সাপোর্ট ইমেইল <a href="mailto:support@singairmobilezone.com" className="font-bold underline text-[#B89558]">support@singairmobilezone.com</a> অথবা হটলাইন নম্বরে যোগাযোগ করতে পারেন।
+              যেকোনো জিজ্ঞাসা বা সহায়তার জন্য আমাদের অফিসিয়াল সাপোর্ট ইমেইল <a href="mailto:support@ofaersubs.com" className="font-bold underline text-[#B89558]">support@ofaersubs.com</a> অথবা হটলাইন নম্বরে যোগাযোগ করতে পারেন।
             </p>
           </section>
         </div>

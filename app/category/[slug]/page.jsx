@@ -9,7 +9,7 @@ import {
 export async function generateMetadata({ params }) {
   const cat = getSubscriptionCategoryBySlug(params.slug);
   return {
-    title: cat ? `${cat.name} — SubHub BD` : 'Category — SubHub BD',
+    title: cat ? `${cat.name} — OFAER-SUBS` : 'Category — OFAER-SUBS',
     description: cat?.description || 'Trusted Digital Subscriptions in Bangladesh',
   };
 }

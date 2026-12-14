@@ -42,7 +42,7 @@ export default function CategoryMenu() {
             <div className="flex items-center gap-2">
               <img
                 src="/singair-mobile-zone-logo.png"
-                alt="Singair Mobile Zone"
+                alt="OFAER-SUBS"
                 className="h-6 w-auto object-contain rounded bg-white p-0.5"
               />
               <span className="text-xs text-[#EF4A23] font-bold uppercase tracking-wider">
@@ -74,7 +74,7 @@ export default function CategoryMenu() {
         </div>
 
         <div className="p-4 border-t border-gray-200 text-center text-xs bg-[#F2F4F8] text-[#666666]">
-          <p className="font-bold text-[#081621]">Singair Mobile Zone</p>
+          <p className="font-bold text-[#081621]">OFAER-SUBS</p>
           <p className="text-[10px] mt-0.5">Official Smartphones & Accessories</p>
         </div>
       </div>

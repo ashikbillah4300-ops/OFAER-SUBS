@@ -47,10 +47,10 @@ export default function Sidebar() {
         <Link href="/admin/dashboard" className="flex items-center gap-2">
           <img
             src="/singair-mobile-zone-logo.png"
-            alt="Singair Mobile Zone emblem"
+            alt="OFAER-SUBS emblem"
             className="h-9 w-auto object-contain"
           />
-          <span className="text-sm font-bold text-gray-800">Singair Mobile Zone</span>
+          <span className="text-sm font-bold text-gray-800">OFAER-SUBS</span>
         </Link>
         <p className="text-xs text-gray-500 mt-1">Admin Panel</p>
       </div>

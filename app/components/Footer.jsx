@@ -9,7 +9,7 @@ import { cleanWhatsAppNumber } from '@/lib/whatsapp';
 export default function Footer() {
   const [contactInfo, setContactInfo] = useState({
     phone: '+880 1700-000000',
-    email: 'support@subhubbd.com',
+    email: 'support@ofaersubs.com',
   });
 
   useEffect(() => {
@@ -22,7 +22,7 @@ export default function Footer() {
           if (data?.settings && isMounted) {
             setContactInfo({
               phone: data.settings.contactPhone || data.settings.whatsappNumber || '+880 1700-000000',
-              email: data.settings.contactEmail || 'support@subhubbd.com',
+              email: data.settings.contactEmail || 'support@ofaersubs.com',
             });
           }
         }
@@ -45,9 +45,9 @@ export default function Footer() {
           <div className="md:col-span-4 space-y-3">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-lg bg-[#0F172A] text-white flex items-center justify-center font-bold text-xs">
-                SH
+                OS
               </div>
-              <span className="text-base font-bold text-[#0F172A]">SubHub BD</span>
+              <span className="text-base font-bold text-[#0F172A]">OFAER-SUBS</span>
             </div>
             <p className="text-xs text-slate-500 leading-relaxed max-w-xs">
               Trusted digital subscription platform in Bangladesh for streaming, AI tools, design software, and gaming memberships.
@@ -99,7 +99,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
-          <p>© {new Date().getFullYear()} SubHub BD. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} OFAER-SUBS. All rights reserved.</p>
           <p>Instant Digital Delivery across Bangladesh</p>
         </div>
       </div>

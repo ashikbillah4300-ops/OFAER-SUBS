@@ -59,7 +59,7 @@ export default function LoginPage() {
             <Link href="/" className="inline-block mb-3">
               <img
                 src="/singair-mobile-zone-logo.png"
-                alt="Singair Mobile Zone"
+                alt="OFAER-SUBS"
                 className="w-32 h-auto object-contain"
               />
             </Link>

@@ -2,8 +2,8 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 
 export const metadata = {
-  title: 'Admin Login - Singair Mobile Zone',
-  description: 'Singair Mobile Zone Admin Login',
+  title: 'Admin Login - OFAER-SUBS',
+  description: 'OFAER-SUBS Admin Login',
 };
 
 export default function AdminLoginLayout({ children }) {

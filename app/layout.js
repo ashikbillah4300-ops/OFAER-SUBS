@@ -6,11 +6,11 @@ import UserLayoutWrapper from './components/UserLayoutWrapper';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'SubHub BD — Trusted Digital Subscriptions in Bangladesh',
+  title: 'OFAER-SUBS — Trusted Digital Subscriptions in Bangladesh',
   description:
     'Bangladesh’s trusted source for genuine digital subscriptions, streaming, AI tools, design software, and instant top-ups.',
   keywords:
-    'SubHub BD, Product Hub BD, Digital Subscriptions Bangladesh, Netflix 4K BD, ChatGPT Plus BD, Canva Pro, YouTube Premium, bKash Nagad',
+    'OFAER-SUBS, Digital Subscriptions Bangladesh, Netflix 4K BD, ChatGPT Plus BD, Canva Pro, YouTube Premium, bKash Nagad',
   viewport: 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0',
   themeColor: '#ffffff',
 };
